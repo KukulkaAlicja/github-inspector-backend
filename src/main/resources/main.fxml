@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.githubinspectorbackend.client.MainController"
+      spacing="10" prefWidth="760" prefHeight="460">
+
+    <HBox spacing="6" style="-fx-padding: 10;">
+        <TextField fx:id="usernameField" promptText="GitHub username" HBox.hgrow="ALWAYS"/>
+        <Button text="Pobierz" onAction="#onFetch"/>
+    </HBox>
+
+    <TableView fx:id="repoTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="nameColumn" text="Repository Name" prefWidth="260"/>
+            <TableColumn fx:id="ownerColumn" text="Owner Login" prefWidth="180"/>
+            <TableColumn fx:id="branchesColumn" text="Branches" prefWidth="300"/>
+        </columns>
+    </TableView>
+
+    <Label fx:id="statusLabel" style="-fx-padding: 0 0 10 10;" />
+</VBox>
